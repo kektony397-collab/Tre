@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Screen } from '../types';
 import { SpeedometerIcon } from './icons/SpeedometerIcon';
@@ -23,17 +22,21 @@ const NavItem: React.FC<{
   return (
     <button
       onClick={onClick}
-      className={`flex flex-col items-center justify-center w-1/4 transition-colors duration-200 ${isActive ? activeClasses : inactiveClasses}`}
+      className={`relative flex flex-col items-center justify-center w-1/4 h-full transition-colors duration-300 ${isActive ? activeClasses : inactiveClasses}`}
+      aria-label={label}
     >
-      {icon}
-      <span className="text-xs mt-1">{label}</span>
+        <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-8 w-16 bg-brand-primary-container rounded-full transition-all duration-300 ${isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-50'}`}></div>
+        <div className="relative z-10">
+            {icon}
+        </div>
+      <span className="text-xs mt-1 relative z-10">{label}</span>
     </button>
   );
 };
 
 const BottomNav: React.FC<BottomNavProps> = ({ activeScreen, setActiveScreen }) => {
   return (
-    <div className="fixed bottom-0 left-0 right-0 h-16 bg-brand-surface border-t border-gray-700 flex justify-around items-center z-50">
+    <div className="fixed bottom-0 left-0 right-0 h-16 bg-brand-surface border-t border-gray-700/50 flex justify-around items-center z-50">
       <NavItem
         label="Bike Mode"
         icon={<SpeedometerIcon className="w-6 h-6" />}

@@ -52,7 +52,7 @@ const DefaultMode: React.FC<DefaultModeProps> = ({ bike }) => {
   return (
     <div className="p-4 space-y-6">
       <div className="text-center">
-        <h1 className="text-2xl font-bold">{bike.name}</h1>
+        <h1 className="text-2xl font-bold font-orbitron">{bike.name}</h1>
         <p className="text-brand-text-secondary">{bike.manufacturer} | {bike.mileage} km/l (avg)</p>
       </div>
 
@@ -78,11 +78,11 @@ const DefaultMode: React.FC<DefaultModeProps> = ({ bike }) => {
               step="0.1"
               value={petrolRefilled}
               onChange={(e) => setPetrolRefilled(parseFloat(e.target.value) || 0)}
-              className="mt-1 block w-full bg-gray-800 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-brand-text-primary focus:outline-none focus:ring-brand-primary focus:border-brand-primary"
+              className="mt-1 block w-full bg-brand-surface-variant border border-gray-600 rounded-lg shadow-sm py-2 px-3 text-brand-text-primary focus:outline-none focus:ring-brand-primary focus:border-brand-primary"
               min="0"
             />
           </div>
-          <button type="submit" className="px-4 py-2 bg-brand-secondary text-brand-bg font-bold rounded-md hover:opacity-90 transition">
+          <button type="submit" className="px-4 py-2 bg-brand-secondary text-brand-bg font-bold rounded-lg hover:opacity-90 transition h-[42px]">
             Reset
           </button>
         </form>
@@ -90,8 +90,8 @@ const DefaultMode: React.FC<DefaultModeProps> = ({ bike }) => {
         <div className="flex gap-4">
           <button
             onClick={isTracking ? stopTracking : startTracking}
-            className={`w-full py-3 text-lg font-bold rounded-lg transition ${
-              isTracking ? 'bg-brand-accent text-white' : 'bg-brand-primary text-white'
+            className={`w-full py-3 text-lg font-bold rounded-full transition-transform transform hover:scale-105 ${
+              isTracking ? 'bg-brand-accent text-white shadow-lg shadow-brand-accent/30' : 'bg-brand-primary text-white shadow-lg shadow-brand-primary/30'
             }`}
           >
             {isTracking ? 'Stop Tracking' : 'Start Tracking'}

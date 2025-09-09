@@ -53,9 +53,7 @@ const AIMode: React.FC<AIModeProps> = ({ bike }) => {
     }
     setIsLoading(true);
     const suggestion = await analyzeDrivingData(drivingData);
-    if (suggestion.toLowerCase().includes("keep up")) {
-        // Don't show positive reinforcement all the time
-    } else {
+    if (suggestion && !suggestion.toLowerCase().includes("keep up")) {
         setAiSuggestion(suggestion);
         if (isVoiceAssistantOn) {
             speak(suggestion);
@@ -110,12 +108,8 @@ const AIMode: React.FC<AIModeProps> = ({ bike }) => {
     
     // Cleanup on unmount
     return () => {
-        if (analysisIntervalRef.current) {
-            clearInterval(analysisIntervalRef.current);
-        }
-        if (overSpeedingAlertTimeoutRef.current) {
-            clearTimeout(overSpeedingAlertTimeoutRef.current);
-        }
+        if (analysisIntervalRef.current) clearInterval(analysisIntervalRef.current);
+        if (overSpeedingAlertTimeoutRef.current) clearTimeout(overSpeedingAlertTimeoutRef.current);
     }
 
   }, [distance, isTracking, isSpeaking, speak, locationData.speed, handleAnalyze, remainingRange, isVoiceAssistantOn]);
@@ -126,29 +120,23 @@ const AIMode: React.FC<AIModeProps> = ({ bike }) => {
     lastSpokenDistanceRef.current = 0;
     startTracking();
   }
-
-  const manualAnalyze = async () => {
-    if (drivingData.length < 5) {
-      setAiSuggestion("Please start tracking and drive for a short while before analyzing.");
-      return;
-    }
-    setIsLoading(true);
-    setAiSuggestion('');
-    const suggestion = await analyzeDrivingData(drivingData);
-    setAiSuggestion(suggestion);
-    if (isVoiceAssistantOn) speak(suggestion);
-    setIsLoading(false);
+  
+  const getAIStatus = () => {
+    if (isLoading) return "Analyzing...";
+    if (isSpeaking) return "Speaking...";
+    if (isTracking) return "Listening...";
+    return "Ready";
   }
 
   return (
     <div className="p-4 space-y-6">
       <div className="text-center">
-        <h1 className="text-2xl font-bold">Honda AI Assistant</h1>
+        <h1 className="text-2xl font-bold font-orbitron">Honda AI Assistant</h1>
         <p className="text-brand-text-secondary">Your real-time driving coach.</p>
       </div>
 
-      <div className="w-full max-w-sm mx-auto flex justify-center items-center gap-4 p-2 bg-brand-surface rounded-full">
-        <label htmlFor="voice-toggle" className="text-sm font-medium text-brand-text-secondary">
+      <div className="w-full max-w-sm mx-auto flex justify-between items-center gap-4 p-2 px-4 bg-brand-surface rounded-full">
+        <label htmlFor="voice-toggle" className="font-medium text-brand-text-primary">
           Voice Assistant
         </label>
         <button
@@ -165,7 +153,8 @@ const AIMode: React.FC<AIModeProps> = ({ bike }) => {
         </button>
       </div>
       
-      <div className="w-full max-w-sm mx-auto text-center font-orbitron p-6 bg-brand-surface rounded-xl">
+      <div className="relative w-full max-w-sm mx-auto text-center font-orbitron p-6 bg-brand-surface rounded-2xl">
+         <div className="absolute top-3 right-4 text-xs font-sans px-2 py-1 bg-brand-surface-variant rounded-full">{getAIStatus()}</div>
         <p className="text-brand-text-secondary text-lg">Current Speed</p>
         <p className="text-7xl font-bold text-brand-secondary">{locationData.speed.toFixed(0)}</p>
         <p className="text-2xl text-brand-text-secondary">km/h</p>
@@ -176,29 +165,29 @@ const AIMode: React.FC<AIModeProps> = ({ bike }) => {
       <div className="w-full max-w-sm mx-auto flex flex-col gap-4">
         <button
           onClick={isTracking ? stopTracking : handleStartTracking}
-          className={`py-3 text-lg font-bold rounded-lg transition ${
-            isTracking ? 'bg-brand-accent text-white' : 'bg-brand-primary text-white'
+          className={`py-3 text-lg font-bold rounded-full transition-transform transform hover:scale-105 ${
+            isTracking ? 'bg-brand-accent text-white shadow-lg shadow-brand-accent/30' : 'bg-brand-primary text-white shadow-lg shadow-brand-primary/30'
           }`}
         >
           {isTracking ? 'Stop Session' : 'Start Driving Session'}
         </button>
-        <button
-          onClick={manualAnalyze}
-          disabled={isLoading || !isTracking}
-          className="py-3 text-lg font-bold rounded-lg transition bg-brand-secondary text-brand-bg disabled:bg-gray-600 disabled:cursor-not-allowed"
-        >
-          {isLoading ? 'Analyzing...' : 'Analyze My Driving'}
-        </button>
       </div>
 
       {aiSuggestion && (
-        <div className="w-full max-w-sm mx-auto p-4 bg-brand-surface rounded-lg border border-brand-secondary">
+        <div className="w-full max-w-sm mx-auto p-4 bg-brand-surface-variant rounded-2xl border border-brand-secondary/50 transition-opacity duration-500 animate-[fadeIn_0.5s_ease-in-out]">
           <h3 className="font-bold text-brand-secondary mb-2">AI Suggestion</h3>
           <p className="text-brand-text-primary">{aiSuggestion}</p>
         </div>
       )}
       
       {error && <p className="text-brand-accent text-center">{error}</p>}
+
+      <style>{`
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
     </div>
   );
 };

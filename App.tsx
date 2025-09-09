@@ -19,7 +19,7 @@ const App: React.FC = () => {
       case 'average':
         return <FindAverageMode />;
       case 'search':
-        return <BikeSearch selectedBike={selectedBike} setSelectedBike={setSelectedBike} />;
+        return <BikeSearch setSelectedBike={setSelectedBike} setActiveScreen={setActiveScreen} />;
       case 'ai':
         return <AIMode bike={selectedBike} />;
       default:
@@ -32,7 +32,7 @@ const App: React.FC = () => {
       <div className="min-h-screen bg-brand-bg font-sans pb-24">
         <main>{renderScreen()}</main>
         <BottomNav activeScreen={activeScreen} setActiveScreen={setActiveScreen} />
-        <footer className="fixed bottom-16 left-0 right-0 py-1 text-center text-xs text-brand-text-secondary bg-brand-surface z-50">
+        <footer className="fixed bottom-16 left-0 right-0 py-1 text-center text-xs text-brand-text-secondary bg-brand-surface/80 backdrop-blur-sm z-40">
           Created By Yash K Pathak
         </footer>
       </div>

@@ -54,11 +54,11 @@ const FindAverageMode: React.FC = () => {
   return (
     <div className="p-4 space-y-6">
       <div className="text-center">
-        <h1 className="text-2xl font-bold">Find Your Bike's Average</h1>
+        <h1 className="text-2xl font-bold font-orbitron">Find Your Bike's Average</h1>
         <p className="text-brand-text-secondary">Track your ride to calculate its real-world mileage.</p>
       </div>
 
-      <div className="w-full max-w-sm mx-auto p-6 bg-brand-surface rounded-xl shadow-lg border border-gray-700 space-y-4">
+      <div className="w-full max-w-sm mx-auto p-6 bg-brand-surface rounded-2xl shadow-lg border border-gray-700/50 space-y-4">
         <div>
           <label htmlFor="petrol" className="block text-sm font-medium text-brand-text-secondary">
             Petrol Refilled (Liters)
@@ -69,33 +69,34 @@ const FindAverageMode: React.FC = () => {
             step="0.1"
             value={petrolRefilled}
             onChange={(e) => setPetrolRefilled(parseFloat(e.target.value) || 0)}
-            className="mt-1 block w-full bg-gray-800 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-brand-text-primary focus:outline-none focus:ring-brand-primary focus:border-brand-primary"
+            className="mt-1 block w-full bg-brand-surface-variant border border-gray-600 rounded-lg shadow-sm py-2 px-3 text-brand-text-primary focus:outline-none focus:ring-brand-primary focus:border-brand-primary"
             min="1.1"
             disabled={isTracking}
           />
         </div>
-        <div className="flex gap-4">
+        <div className="flex flex-col gap-4">
             <button
                 onClick={isTracking ? stopTracking : handleStart}
-                className={`w-full py-3 text-lg font-bold rounded-lg transition ${
-                isTracking ? 'bg-brand-accent text-white' : 'bg-brand-primary text-white'
+                className={`w-full py-3 text-lg font-bold rounded-full transition-transform transform hover:scale-105 ${
+                isTracking ? 'bg-brand-accent text-white shadow-lg shadow-brand-accent/30' : 'bg-brand-primary text-white shadow-lg shadow-brand-primary/30'
                 }`}
             >
                 {isTracking ? 'Stop Tracking' : 'Start Trip'}
             </button>
+       
+            {isTracking && (
+                <button
+                    onClick={handleReserveReached}
+                    className="w-full py-3 text-lg font-bold rounded-full transition bg-yellow-600 text-white transform hover:scale-105 shadow-lg shadow-yellow-600/30"
+                >
+                    Reserve Reached
+                </button>
+            )}
         </div>
-        {isTracking && (
-             <button
-                onClick={handleReserveReached}
-                className="w-full py-3 text-lg font-bold rounded-lg transition bg-yellow-600 text-white"
-            >
-                Reserve Reached
-            </button>
-        )}
       </div>
 
        {isTracking && (
-        <div className="text-center w-full max-w-sm mx-auto font-orbitron">
+        <div className="text-center w-full max-w-sm mx-auto font-orbitron p-6 bg-brand-surface rounded-2xl">
             <p className="text-brand-text-secondary text-lg">Distance Covered</p>
             <p className="text-5xl font-bold text-brand-secondary">{distance.toFixed(2)} <span className="text-2xl">km</span></p>
             <p className="text-brand-text-secondary text-lg mt-4">Current Speed</p>
@@ -104,7 +105,7 @@ const FindAverageMode: React.FC = () => {
       )}
 
       {results && (
-        <div className="w-full max-w-sm mx-auto p-6 bg-brand-surface rounded-xl border border-brand-secondary">
+        <div className="w-full max-w-sm mx-auto p-6 bg-brand-surface rounded-2xl border border-brand-secondary">
           <h3 className="text-xl font-bold text-center mb-4">Calculation Result</h3>
           <div className="space-y-2 text-lg">
             <p><strong>Average Mileage:</strong> <span className="font-bold text-brand-secondary float-right">{results.average.toFixed(2)} km/l</span></p>
@@ -119,7 +120,7 @@ const FindAverageMode: React.FC = () => {
             <h3 className="text-xl font-bold text-center mb-4">Recent History</h3>
             <div className="space-y-2">
                 {history.map((item, index) => (
-                    <div key={index} className="bg-gray-800 p-3 rounded-lg text-sm">
+                    <div key={index} className="bg-brand-surface-variant p-3 rounded-lg text-sm">
                         <p>Avg: <span className="font-bold text-brand-secondary">{item.average.toFixed(1)} km/l</span> | Dist: {item.distance.toFixed(1)} km | Fuel: {item.petrol} L</p>
                     </div>
                 ))}
